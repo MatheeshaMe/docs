@@ -1,0 +1,64 @@
+---
+title: "ParaLens: Ethereum Transaction Intelligence API"
+sidebarTitle: "Introduction"
+description: "ParaLens is a stateless HTTP API that reconstructs full transaction intelligence from any Ethereum tx hash — no indexer, no wallet tracking required."
+---
+
+ParaLens is a stateless HTTP API that turns any Ethereum transaction hash into a structured **TxReport** — a versioned JSON object that tells you what a transaction actually did, who the economic actor was, how value moved, and which DeFi protocols were touched. You POST a hash, and ParaLens handles everything: fetching trace data, pricing assets at the block height, classifying intent, and assembling the report. There is no indexer to run, no wallet to register, and no prior transaction history required. ParaLens is designed for wallet apps, compliance tools, MEV researchers, and AI agents that need reliable, machine-readable on-chain intelligence.
+
+---
+
+## What ParaLens Does
+
+ParaLens processes every transaction through a six-stage pipeline:
+
+1. **Fetch trace data** — Retrieves the full execution trace, logs, and receipt from Ethereum mainnet for the given transaction hash.
+2. **Reconstruct movements** — Parses internal calls and ERC-20/native transfer events into a canonical list of asset movements between subjects.
+3. **Build the value-flow graph** — Links movements into a directed graph that represents how value propagated through the transaction.
+4. **Classify intent** — Matches the graph against 25+ intent patterns (Swap, Arbitrage, Liquidation, Bridge, and more) and assigns an `intent_kind`, `intent_label`, `status`, and `confidence`.
+5. **Elect the economic actor** — Determines who the true economic beneficiary is. For transactions routed through aggregators, smart wallets, MEV bots, or protocol contracts, the real actor is often not the transaction signer.
+6. **Compute economics** — Prices each asset at the block height and produces a net USD summary including gas costs, fees, token in/out, and (where applicable) realized PnL.
+
+---
+
+## Key Capabilities
+
+- **25+ intent classification categories** — Swap, Arbitrage, MEV, Liquidation, Bridge, Deposit, Withdrawal, Mint, Burn, NFT Purchase, Governance, and more.
+- **True economic actor election** — The signer (`tx.signer`) is not always the entity that benefits. ParaLens elects the correct `actor` for bots, smart wallets, and router-mediated flows; `actor_matches_signer: false` signals a mismatch.
+- **Block-aligned USD valuation** — All asset amounts are priced at the block in which the transaction was included, with per-asset coverage reporting.
+- **Structural motifs and proof fragments** — Named patterns such as `ProtocolSwap`, `LinearTransfer`, and `ClosedValueFlow` serve as auditable evidence for classification decisions.
+- **DeFi position effects** — Borrow, repay, collateral deposit/withdrawal, and liquidity add/remove events are extracted from major lending and AMM protocols.
+- **Realized PnL for atomic/self-closing flows** — For transactions where value enters and exits in the same atomic context (e.g., on-chain arbitrage), ParaLens computes gross profit, gas cost, and net profit.
+
+---
+
+## Who Uses ParaLens
+
+- **Wallet apps** enriching transaction history with human-readable labels, token flow summaries, and USD impact.
+- **Compliance tools** triaging suspicious activity by quickly determining intent, actor identity, and counterparty flows without running a full indexer.
+- **MEV researchers** identifying arbitrage, sandwich attacks, and liquidation patterns across specific transactions of interest.
+- **AI agents** that parse on-chain state and need a clean, structured JSON input rather than raw logs or ABI decoding.
+
+---
+
+## Current Scope
+
+| Dimension | Coverage |
+|---|---|
+| Network | Ethereum mainnet only |
+| Granularity | Single transaction — no multi-tx aggregation |
+| Wallet history | None — fully stateless, no prior context used |
+| PnL methodology | Atomic/self-closing flows only (no FIFO across transactions) |
+
+---
+
+## Base URLs
+
+| Environment | URL |
+|---|---|
+| Production | `https://paralens-production.up.railway.app` |
+| Local development | `http://localhost:8080` |
+
+---
+
+Ready to try it? Head to the [Quickstart](/quickstart) to send your first request in under 5 minutes.
