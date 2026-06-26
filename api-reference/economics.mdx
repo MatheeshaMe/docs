@@ -1,5 +1,5 @@
 ---
-title: "economics — Transaction Economic Summary"
+title: "economics — Actor Economic Summary in a TxReport"
 sidebarTitle: "economics"
 description: "The economics object summarizes value flow for the elected actor — token in/out, net USD, gas fee, realized PnL, valuation coverage, and warnings."
 ---
@@ -96,16 +96,16 @@ Many fields in `economics` use the `DisplayMoney` type — a small wrapper that 
     <ResponseField name="realized_pnl.supported" type="boolean" required>
       `true` when realized PnL was successfully computed for this transaction.
     </ResponseField>
-    <ResponseField name="realized_pnl.basis" type="string | null" required>
+    <ResponseField name="realized_pnl.basis" type="string | null">
       Accounting basis used. `"self_closing_atomic_flow"` is the only currently supported basis — it applies to transactions where the position is both opened and closed within the same block. `null` when `supported` is `false`.
     </ResponseField>
-    <ResponseField name="realized_pnl.gross_usd" type="DisplayMoney" required>
-      Gross realized PnL before fees (DisplayMoney). Present only when `supported` is `true`.
+    <ResponseField name="realized_pnl.gross_usd" type="DisplayMoney">
+      Gross realized PnL before fees (DisplayMoney). Always check `available` before rendering. Present only when `supported` is `true`.
     </ResponseField>
-    <ResponseField name="realized_pnl.net_usd" type="DisplayMoney" required>
-      Net realized PnL after fees (DisplayMoney). Present only when `supported` is `true`.
+    <ResponseField name="realized_pnl.net_usd" type="DisplayMoney">
+      Net realized PnL after fees (DisplayMoney). Always check `available` before rendering. Present only when `supported` is `true`.
     </ResponseField>
-    <ResponseField name="realized_pnl.reason" type="string | null" required>
+    <ResponseField name="realized_pnl.reason" type="string | null">
       Machine-readable reason why PnL is unsupported. Examples: `"requires_multi_transaction_state"`, `"unpriced_asset"`. `null` when `supported` is `true`.
     </ResponseField>
     <ResponseField name="realized_pnl.entries" type="array" required>
@@ -139,7 +139,7 @@ Many fields in `economics` use the `DisplayMoney` type — a small wrapper that 
   </Expandable>
 </ResponseField>
 
-<ResponseField name="warnings" type="string[]" required>
+<ResponseField name="warnings" type="array" required>
   Array of machine-readable economic anomaly warning codes. An empty array means no anomalies were detected.
 
   | Warning code | Meaning |

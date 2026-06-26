@@ -1,5 +1,5 @@
 ---
-title: "Compliance and Transaction Triage with ParaLens"
+title: "Ethereum Compliance and Transaction Triage with ParaLens"
 sidebarTitle: "Compliance Triage"
 description: "Use ParaLens to classify suspicious Ethereum transactions, detect actor/signer mismatches, and surface economic warnings for compliance review workflows."
 ---
@@ -26,7 +26,7 @@ Review `inventory_deltas[]` sorted descending by `usd.value`. Unexpectedly large
 **`intent_kind: MevBundle` or `FlashFundedArbitrage`**
 These intent kinds indicate complex, capital-efficient MEV activity. Flash-funded arbitrage borrows and repays funds within a single block, which can be used to manipulate prices without requiring permanent capital. Flag these for specialist review.
 
-**`execution.reverted: true`**
+**`classification.intent_kind: "TransactionReverted"`**
 A reverted transaction means the on-chain execution failed. Reverted transactions still consume gas and can indicate a failed attack attempt (e.g., a failed sandwich, a failed exploit, or a front-run that was beaten). They appear in the mempool and block history and should not be ignored.
 
 ## Triage Workflow

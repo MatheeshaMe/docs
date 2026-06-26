@@ -1,7 +1,7 @@
 ---
-title: "Enrich DeFi Transaction History with ParaLens"
+title: "Enrich DeFi Transaction History Using ParaLens API"
 sidebarTitle: "DeFi Enrichment"
-description: "Replace raw Ethereum tx hashes in your wallet or portfolio app with human-readable labels like 'Swap via aggregator', 'Lending deposit', or 'Liquidity removal'."
+description: "Replace raw tx hashes in your wallet or portfolio app with human-readable labels like 'Swap via aggregator', 'Lending deposit', or 'Liquidity removal'."
 ---
 
 Wallet apps and portfolio trackers typically show users a raw list of transaction hashes with hex method IDs and token transfer logs. ParaLens turns each hash into a structured `TxReport` containing a human-readable intent label, the economic actor, token-in/out amounts, a USD net result, and DeFi-specific position context — everything you need to render a meaningful activity feed without writing your own decoder.
@@ -89,9 +89,10 @@ For multi-leg flows (e.g., liquidity provision involving two tokens) use `invent
 function NetUsdBadge({ netUsd }: { netUsd: TxReport["economics"]["net_usd_before_gas"] }) {
   if (!netUsd?.available) return null;
 
-  const isPositive = (netUsd.value ?? 0) >= 0;
+  // Detect sign from the formatted text string (e.g. "-$12.00" indicates a loss)
+  const isNegative = netUsd.text.startsWith("-") || netUsd.text.startsWith("−");
   return (
-    <span className={isPositive ? "badge-green" : "badge-red"}>
+    <span className={isNegative ? "badge-red" : "badge-green"}>
       {netUsd.text}
     </span>
   );

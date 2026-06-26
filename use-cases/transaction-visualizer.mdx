@@ -38,10 +38,10 @@ The table below maps each visualizer component to the exact `TxReport` field tha
 | Intent label | `classification.intent_label` |
 | Confidence badge | `classification.confidence` + `classification.status` |
 | Actor address | `classification.actor` |
-| Signer address | `tx.signer` / `attribution.tx_signer` |
+| Signer address | `attribution.tx_signer` |
 | Token in | `economics.token_in` |
 | Token out | `economics.token_out` |
-| Gas cost (formatted) | `execution.gas_cost_usd.text` |
+| Gas cost (formatted) | `economics.fee_usd.text` |
 | Net USD (formatted) | `economics.net_usd_before_gas.text` |
 | Etherscan link | `tx.etherscan_url` |
 | Proof motifs | `motifs[]` |
@@ -116,19 +116,19 @@ actorFlows.forEach((row) => {
 
 ## Reverted Transactions
 
-When `execution.reverted` is `true`, the transaction failed on-chain. No token transfers occurred, but the signer still paid gas. In this case:
+When `classification.intent_kind` is `"TransactionReverted"`, the transaction failed on-chain. No token transfers occurred, but the signer still paid gas. In this case:
 
 - Skip the token flow section entirely — there is nothing to show.
 - Display a **failure card** with the revert reason (if available) and the gas cost.
-- Use `execution.gas_cost_usd.text` to show how much the failed transaction cost.
+- Use `economics.fee_usd.text` to show how much the failed transaction cost.
 
 ```typescript
-if (report.execution?.reverted) {
+if (report.classification.intent_kind === "TransactionReverted") {
   return (
     <FailureCard
       title="Transaction Reverted"
       message="This transaction failed on-chain. No tokens were transferred."
-      gasCost={report.execution.gas_cost_usd?.text ?? "unknown"}
+      gasCost={report.economics.fee_usd?.text ?? "unknown"}
       etherscanUrl={report.tx?.etherscan_url}
     />
   );

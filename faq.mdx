@@ -1,7 +1,7 @@
 ---
-title: "ParaLens Frequently Asked Questions"
+title: "ParaLens FAQ: Pricing, Chains, Authentication, and More"
 sidebarTitle: "FAQ"
-description: "Answers to the most common questions about ParaLens: pricing, supported chains, authentication, data freshness, and accuracy."
+description: "Answers to common questions about ParaLens: free pricing, supported chains, authentication, data freshness, classification accuracy, and batch usage."
 ---
 
 Quick answers to common questions about ParaLens.
@@ -72,7 +72,7 @@ Since confirmed transactions are immutable, consider caching responses on your s
 </Accordion>
 
 <Accordion title="Does ParaLens store my data?">
-No. The API is stateless — requests are not cached or stored server-side. Each call is processed independently and no data is persisted between requests. The API does not log transaction hashes or analysis results.
+The API is stateless — requests are not cached or stored server-side. Each call is processed independently and no data is persisted between requests.
 </Accordion>
 
 <Accordion title="Why is net_usd unavailable for some transactions?">
@@ -85,6 +85,8 @@ This commonly occurs for:
 - Very old transactions involving assets that no longer exist or trade
 
 Check `economics.valuation` for a breakdown of which assets were priced and which were not. The `unpriced_assets` array lists every asset for which a price could not be resolved.
+
+USD fields use the `DisplayMoney` structure: `{ text, available, reason }`. Always check `available` before rendering `text` — when `available` is `false`, `text` is a non-numeric placeholder and `reason` describes why the value could not be computed.
 </Accordion>
 
 <Accordion title="What is the difference between inflow_usd and net_usd_before_gas?">

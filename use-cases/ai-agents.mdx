@@ -24,10 +24,9 @@ Not all fields in `TxReport` are equally useful for AI tasks. Focus the model's 
 | Group | Fields | Why it matters |
 |---|---|---|
 | `classification` | `intent_kind`, `intent_label`, `confidence`, `actor`, `actor_matches_signer` | The headline: what happened, how confident the engine is, and who did it. |
-| `economics` | `token_in`, `token_out`, `net_usd_before_gas`, `net_usd_after_gas`, `realized_pnl`, `warnings` | The money story: what went in, what came out, net result, and any anomalies. |
+| `economics` | `token_in`, `token_out`, `net_usd_before_gas`, `fee_usd`, `realized_pnl`, `warnings` | The money story: what went in, what came out, net result, gas cost, and any anomalies. |
 | `inventory_deltas` | `subject`, `asset_label`, `direction`, `quantity`, `usd` | The full asset movement list — useful for complex flows where `token_in`/`token_out` alone is insufficient. |
 | `motifs` | `kind`, `confidence`, `scope_id` | Structural proof — lets the model reference specific evidence when explaining the transaction. |
-| `pipeline_stats` | `tvfg_nodes`, `tvfg_edges`, `scopes` | A compact complexity signal — tells the model how intricate the transaction was. |
 
 <Tip>
   Strip `pipeline_stats`, `price_source`, and `price_confidence` from the context you pass to the LLM — these are low-signal for most AI tasks and consume tokens without adding reasoning value.
@@ -73,7 +72,7 @@ function buildLlmContext(report: TxReport) {
       token_in: economics.token_in,
       token_out: economics.token_out,
       net_usd_before_gas: economics.net_usd_before_gas,
-      net_usd_after_gas: economics.net_usd_after_gas,
+      fee_usd: economics.fee_usd,
       realized_pnl: economics.realized_pnl ?? null,
       warnings: economics.warnings ?? [],
     },

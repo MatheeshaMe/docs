@@ -1,6 +1,6 @@
 ---
-title: "inventory_deltas — Per-Asset Value Changes"
-sidebarTitle: "inventory_deltas"
+title: "inventory_deltas — Per-Address, Per-Asset Token Flows"
+sidebarTitle: "Inventory Deltas"
 description: "inventory_deltas is an array of per-subject, per-asset value changes — the raw token flows behind the economics summary in TxReport."
 ---
 
@@ -31,7 +31,7 @@ Each entry in the array represents a **single directional change** for a single 
 </ResponseField>
 
 <ResponseField name="asset_lane" type="string" required>
-  Opaque, stable identifier for the asset lane. This is a deterministic hash of the asset's identity (contract address, token ID for NFTs, etc.) and is safe to use as a grouping or deduplication key across transactions.
+  Opaque, stable identifier for the asset lane. This value is stable across transactions and safe to use as a grouping or deduplication key — for example, to aggregate all flows of the same token across multiple calls.
 
   <Warning>
     Treat `asset_lane` as an opaque string. Its internal structure is not part of the public API and may change without a `schema_version` bump. Do not parse or derive meaning from its contents.
@@ -60,7 +60,7 @@ Each entry in the array represents a **single directional change** for a single 
 </ResponseField>
 
 <ResponseField name="signed_quantity" type="string" required>
-  Raw signed quantity in engine-internal units (i.e. before decimal adjustment). Positive for inflows, negative for outflows. Provided for integrators who need precise arithmetic without floating-point rounding.
+  Signed integer quantity before decimal adjustment — the raw on-chain unit count. Positive for inflows, negative for outflows. Use this field when you need precise arithmetic without floating-point rounding.
 
   **Example:** `"11044505802"` for 11044.505802 USDC (6 decimals)
 </ResponseField>
@@ -87,7 +87,7 @@ Each entry in the array represents a **single directional change** for a single 
 
 ### Display formatting
 
-Use `direction` and `quantity` together to render signed display values. Never rely on `signed_quantity` for display — it is in engine-internal units and will confuse users.
+Use `direction` and `quantity` together to render signed display values. Never rely on `signed_quantity` for display — it is a raw integer before decimal adjustment and will confuse users.
 
 ```js
 function formatDelta(delta) {

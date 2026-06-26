@@ -40,7 +40,7 @@ Any other value will result in a `400` response with an error message indicating
 <Accordion title="I'm getting a 502 error">
 **Cause:** Upstream RPC or analysis engine failure.
 
-A `502 Bad Gateway` response means ParaLens reached your request but encountered a failure in a downstream system — typically the Ethereum RPC node or the internal trace analysis engine. The error body will contain a message field:
+A `502 Bad Gateway` response means ParaLens reached your request but encountered a failure in a downstream system — typically the Ethereum RPC node or the trace analysis pipeline. The error body will contain a message field:
 
 ```json
 { "error": "RPC fetch failed: context deadline exceeded" }
@@ -74,7 +74,9 @@ Check the `economics.valuation.unpriced_assets` array in the response. It lists 
 
 **Workaround**
 
-When rendering amounts for unpriced assets, display `"Price unavailable"` and fall back to the raw `quantity` and `asset_label` fields, which are always populated regardless of pricing availability.
+USD fields in the response use the `DisplayMoney` structure: `{ text, available, reason }`. Always check `available` before rendering `text` — if `available` is `false`, `text` will be a placeholder (e.g., `"—"`) rather than a real value, and `reason` will explain why.
+
+For unpriced assets, fall back to the raw `quantity` and `asset_label` fields, which are always populated regardless of pricing availability.
 </Accordion>
 
 <Accordion title="The intent_kind doesn't match what I expected">

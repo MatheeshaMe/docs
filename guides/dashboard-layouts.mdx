@@ -1,7 +1,7 @@
 ---
 title: "Choose a Dashboard Layout Based on Transaction Intent"
 sidebarTitle: "Dashboard Layouts"
-description: "Use classification.intent_kind to dynamically select the right dashboard layout — token flow, DeFi position, bridge, or approval view — for any Ethereum transaction."
+description: "Use classification.intent_kind to select the right dashboard layout — token flow, DeFi position, bridge, or approval — for any Ethereum transaction."
 ---
 
 ParaLens classifies every transaction into a specific intent kind. Use `classification.intent_kind` to select the right layout and prominently surface the most relevant data for that transaction type. Matching the layout to the intent ensures users see the most meaningful information first, rather than wading through fields that don't apply.
@@ -100,7 +100,7 @@ Regardless of layout, the following fields should always be displayed. They prov
     `execution.gas_cost_usd` — what the transaction cost in gas. Always check `available` before rendering `text`.
   </Card>
   <Card title="Transaction Signer" icon="key">
-    `attribution.tx_signer` — the address that signed and paid for the transaction.
+    `tx.signer` — the address that signed and paid for the transaction.
   </Card>
   <Card title="Actor" icon="user">
     `classification.actor` — the primary economic actor identified by the classifier, which may differ from the signer (e.g., in MEV bundles).

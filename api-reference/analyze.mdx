@@ -1,7 +1,7 @@
 ---
-title: "POST /analyze — Analyze an Ethereum Transaction"
-sidebarTitle: "POST /analyze"
-description: "POST /analyze accepts an Ethereum tx hash and returns a full TxReport with intent classification, economics, token flows, motifs, and attribution."
+title: "POST /analyze — Analyze an Ethereum Transaction Hash"
+sidebarTitle: "Analyze"
+description: "POST /analyze accepts an Ethereum tx hash and returns a TxReport with intent classification, token economics, flow attribution, and more."
 ---
 
 `POST /analyze` is the core endpoint. Send a JSON body with a transaction hash and receive a versioned `TxReport` containing the complete analysis — intent classification, token economics, flow attribution, and more.
@@ -45,11 +45,11 @@ Returns a `TxReport` JSON object. See [TxReport Schema](/api-reference/tx-report
 Returned when the request body is malformed, the hash is invalid, or the chain is not supported.
 
 ```json
-{ "error": "invalid tx_hash: must be a 66-character hex string with 0x prefix" }
+{ "error": "invalid tx_hash `0xdeadbeef`" }
 ```
 
 ```json
-{ "error": "unsupported chain: \"polygon\"" }
+{ "error": "unsupported chain `polygon`" }
 ```
 
 ### Upstream Error — `502 Bad Gateway`
@@ -71,7 +71,7 @@ Returned when ParaLens is running but the RPC node, trace API, or analysis engin
     "block_number": 25256812,
     "signer": "0x5b43453fce04b92e190f391a83136bfbecedefd1",
     "to": "0xbdb3ba9ffe392549e1f8658dd2630c141fdf47b6",
-    "etherscan_url": "https://etherscan.io/tx/0x48f..."
+    "etherscan_url": "https://etherscan.io/tx/0x48f1494c42c04e0f6243970b1dfab3a2b17b9d27ba65682e68e384c11752cf18"
   },
   "classification": {
     "intent_kind": "AggregatedSwap",

@@ -1,5 +1,5 @@
 ---
-title: "TxReport — Full Response Schema Reference"
+title: "TxReport — Complete API Response Schema Reference"
 sidebarTitle: "TxReport"
 description: "Complete reference for the TxReport object returned by POST /analyze — top-level shape, section summary, and links to each sub-object."
 ---
@@ -78,8 +78,17 @@ Every successful call to `POST /analyze` returns a `TxReport`. This page describ
     <ResponseField name="execution.gas_used" type="number" required>
       Actual gas units consumed by execution.
     </ResponseField>
-    <ResponseField name="execution.gas_cost_usd" type="object" required>
-      Gas cost expressed as a `DisplayMoney` object — `{ text, available, reason? }`. See the [economics](/api-reference/economics) page for the full `DisplayMoney` shape.
+    <ResponseField name="execution.base_fee_per_gas" type="number" required>
+      Base fee per gas unit (in wei) for the block containing this transaction, as defined by EIP-1559.
+    </ResponseField>
+    <ResponseField name="execution.priority_fee_per_gas" type="number" required>
+      Miner/validator tip per gas unit (in wei) paid above the base fee.
+    </ResponseField>
+    <ResponseField name="execution.gas_cost_native" type="string" required>
+      Total gas cost expressed in the chain's native token (e.g. ETH), formatted as a decimal string.
+    </ResponseField>
+    <ResponseField name="execution.gas_cost_usd" type="DisplayMoney" required>
+      Gas cost expressed in USD as a `DisplayMoney` object — `{ text, available, reason? }`. Always check `available` before rendering. See the [economics](/api-reference/economics) page for the full `DisplayMoney` shape.
     </ResponseField>
   </Expandable>
 </ResponseField>

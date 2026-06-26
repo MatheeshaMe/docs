@@ -1,7 +1,7 @@
 ---
-title: "GET /health — ParaLens Healthcheck Endpoint"
-sidebarTitle: "GET /health"
-description: "GET /health returns 'ok' with a 200 status when the ParaLens server is running. Use for uptime monitoring and deployment health checks."
+title: "GET /health — ParaLens Server Healthcheck Endpoint"
+sidebarTitle: "Health"
+description: "GET /health returns plain-text ok with HTTP 200 when ParaLens is running. Use it for deployment healthchecks and uptime monitoring tools."
 ---
 
 The `/health` endpoint confirms the server process is running. It does not perform an RPC connectivity check — a healthy response only means the ParaLens service itself is up, not that the underlying Ethereum node is reachable.

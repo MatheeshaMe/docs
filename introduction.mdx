@@ -1,5 +1,5 @@
 ---
-title: "ParaLens: Ethereum Transaction Intelligence API"
+title: "Introduction to ParaLens: Ethereum Transaction API"
 sidebarTitle: "Introduction"
 description: "ParaLens is a stateless HTTP API that reconstructs full transaction intelligence from any Ethereum tx hash — no indexer, no wallet tracking required."
 ---
@@ -10,14 +10,12 @@ ParaLens is a stateless HTTP API that turns any Ethereum transaction hash into a
 
 ## What ParaLens Does
 
-ParaLens processes every transaction through a six-stage pipeline:
+POST a transaction hash, and ParaLens returns a structured **TxReport** covering four key areas:
 
-1. **Fetch trace data** — Retrieves the full execution trace, logs, and receipt from Ethereum mainnet for the given transaction hash.
-2. **Reconstruct movements** — Parses internal calls and ERC-20/native transfer events into a canonical list of asset movements between subjects.
-3. **Build the value-flow graph** — Links movements into a directed graph that represents how value propagated through the transaction.
-4. **Classify intent** — Matches the graph against 25+ intent patterns (Swap, Arbitrage, Liquidation, Bridge, and more) and assigns an `intent_kind`, `intent_label`, `status`, and `confidence`.
-5. **Elect the economic actor** — Determines who the true economic beneficiary is. For transactions routed through aggregators, smart wallets, MEV bots, or protocol contracts, the real actor is often not the transaction signer.
-6. **Compute economics** — Prices each asset at the block height and produces a net USD summary including gas costs, fees, token in/out, and (where applicable) realized PnL.
+1. **Intent classification** — Assigns an `intent_kind` (e.g., `Swap`, `Arbitrage`, `Liquidation`, `Bridge`) along with a `status` (`Proven` or `Suspected`) and a `confidence` level, so you always know how certain the classification is.
+2. **Economic actor election** — Determines who the true economic beneficiary is. For transactions routed through aggregators, smart wallets, MEV bots, or protocol contracts, the real actor is often not the transaction signer.
+3. **Token flow and economics** — Shows exactly what assets moved, between which addresses, and in which direction. All amounts are priced in USD at the block height and presented as a net financial summary including gas cost and (where applicable) realized PnL.
+4. **DeFi context** — Surfaces borrow, repay, collateral, and liquidity events from major lending and AMM protocols, as well as named structural patterns (motifs) that serve as auditable evidence for the classification.
 
 ---
 
@@ -52,12 +50,11 @@ ParaLens processes every transaction through a six-stage pipeline:
 
 ---
 
-## Base URLs
+## Base URL
 
 | Environment | URL |
 |---|---|
 | Production | `https://paralens-production.up.railway.app` |
-| Local development | `http://localhost:8080` |
 
 ---
 
